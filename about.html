@@ -1,0 +1,525 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>About Us | NovaSeat</title>
+
+    <meta name="description" content="Learn about NovaSeat, our mission, vision and educational support services.">
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: #26364a;
+            background: #ffffff;
+        }
+
+        .about-page {
+            min-height: 100vh;
+        }
+
+        .about-hero {
+            background: linear-gradient(120deg, #082d60, #0875e5);
+            padding: 90px 20px;
+            text-align: center;
+            color: white;
+        }
+
+        .about-hero h1 {
+            font-size: 42px;
+            margin-bottom: 15px;
+        }
+
+        .about-hero p {
+            max-width: 700px;
+            margin: auto;
+            line-height: 1.8;
+            color: #e3efff;
+        }
+
+        .about-container {
+            max-width: 1150px;
+            width: 90%;
+            margin: auto;
+        }
+
+        .about-intro {
+            padding: 75px 0;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 45px;
+            align-items: center;
+        }
+
+        .about-label {
+            color: #0875e5;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .about-intro h2,
+        .section-title {
+            font-size: 30px;
+            color: #102c50;
+            margin: 12px 0 18px;
+        }
+
+        .about-intro p {
+            line-height: 1.9;
+            color: #687789;
+            font-size: 15px;
+        }
+
+        .about-image img {
+            width: 100%;
+            border-radius: 18px;
+            display: block;
+        }
+
+        .mission-section {
+            background: #f4f8ff;
+            padding: 70px 0;
+            text-align: center;
+        }
+
+        .mission-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 25px;
+            margin-top: 35px;
+        }
+
+        .mission-card {
+            background: white;
+            padding: 35px 25px;
+            border-radius: 15px;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.05);
+        }
+
+        .mission-card i {
+            font-size: 35px;
+            color: #0875e5;
+            margin-bottom: 18px;
+        }
+
+        .mission-card h3 {
+            color: #102c50;
+            margin-bottom: 12px;
+        }
+
+        .mission-card p {
+            color: #687789;
+            font-size: 14px;
+            line-height: 1.8;
+        }
+
+        .values-section {
+            padding: 70px 0;
+            text-align: center;
+        }
+
+        .values-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 22px;
+            margin-top: 35px;
+        }
+
+        .value-card {
+            padding: 30px 20px;
+            border: 1px solid #e6edf5;
+            border-radius: 14px;
+        }
+
+        .value-card i {
+            font-size: 30px;
+            color: #0875e5;
+            margin-bottom: 15px;
+        }
+
+        .value-card h3 {
+            color: #102c50;
+            margin-bottom: 10px;
+        }
+
+        .value-card p {
+            color: #687789;
+            font-size: 13px;
+            line-height: 1.8;
+        }
+
+        .contact-section {
+            background: #f4f8ff;
+            padding: 70px 20px;
+            text-align: center;
+        }
+
+        .contact-section > p {
+            color: #687789;
+            margin-bottom: 30px;
+        }
+
+        .contact-grid {
+            max-width: 950px;
+            margin: auto;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .contact-card {
+            background: white;
+            padding: 25px 15px;
+            border-radius: 13px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.04);
+        }
+
+        .contact-card i {
+            color: #0875e5;
+            font-size: 25px;
+            margin-bottom: 12px;
+        }
+
+        .contact-card h3 {
+            font-size: 16px;
+            color: #102c50;
+            margin-bottom: 8px;
+        }
+
+        .contact-card p,
+        .contact-card a {
+            font-size: 13px;
+            color: #687789;
+            text-decoration: none;
+            overflow-wrap: anywhere;
+        }
+
+        .about-cta {
+            background: #102c50;
+            color: white;
+            text-align: center;
+            padding: 60px 20px;
+        }
+
+        .about-cta h2 {
+            font-size: 28px;
+            margin-bottom: 12px;
+        }
+
+        .about-cta p {
+            color: #d6e4f5;
+            margin-bottom: 25px;
+        }
+
+        .about-cta a {
+            display: inline-block;
+            padding: 13px 28px;
+            background: #ffc928;
+            color: #102c50;
+            border-radius: 7px;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .about-footer {
+            background: #071d39;
+            color: white;
+            padding: 25px 15px;
+            text-align: center;
+            font-size: 13px;
+        }
+
+        @media(max-width: 768px) {
+            .about-hero {
+                padding: 65px 20px;
+            }
+
+            .about-hero h1 {
+                font-size: 30px;
+            }
+
+            .about-intro {
+                grid-template-columns: 1fr;
+                padding: 50px 0;
+            }
+
+            .mission-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .values-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="container navbar">
+
+            <a href="index.html" class="logo">
+                <img src="Images/logo.png" alt="NovaSeat Logo">
+
+                <div class="logo-text">
+                    <h2>NOVASEAT<br></h2>
+                </div>
+
+                <span class="logo-divider"></span>
+
+                <span class="tagline">Dream • Apply • Achieve</span>
+            </a>
+
+            <nav class="nav-menu">
+                <a href="index.html">Home</a>
+                <a href="about.html" class="active">About Us</a>
+                <a href="alerts.html">Alerts</a>
+                <a href="contact.html">Contact</a>
+            </nav>
+
+            <a href="apply.html" class="nav-apply-btn">
+                Apply Now <i class="fa-solid fa-arrow-right"></i>
+            </a>
+
+        </div>
+    </header>
+
+    <main class="about-page">
+
+        <!-- About Hero -->
+        <section class="about-hero">
+            <h1>About NovaSeat</h1>
+
+            <p>
+                Connecting Students with Educational Opportunities
+                and Building Brighter Futures.
+            </p>
+        </section>
+
+        <!-- Who We Are -->
+        <section class="about-container about-intro">
+
+            <div>
+                <span class="about-label">WHO WE ARE</span>
+
+                <h2>Your Gateway to Global Education</h2>
+
+                <p>
+                    NovaSeat is an educational guidance
+                    and admission support platform designed to
+                    help students discover suitable colleges,
+                    courses and educational opportunities.
+
+                    We aim to make the admission journey simple,
+                    accessible and convenient for students.
+                </p>
+            </div>
+
+            <div class="about-image">
+                <img src="Images/college.png" alt="College campus">
+            </div>
+
+        </section>
+
+        <!-- Mission and Vision -->
+        <section class="mission-section">
+
+            <div class="about-container">
+
+                <span class="about-label">OUR PURPOSE</span>
+
+                <h2 class="section-title">Our Mission & Vision</h2>
+
+                <div class="mission-grid">
+
+                    <div class="mission-card">
+                        <i class="fa-solid fa-bullseye"></i>
+
+                        <h3>Our Mission</h3>
+
+                        <p>
+                            To help students access educational
+                            opportunities by connecting them with
+                            suitable colleges and courses and
+                            simplifying the admission process.
+                        </p>
+                    </div>
+
+                    <div class="mission-card">
+                        <i class="fa-solid fa-eye"></i>
+
+                        <h3>Our Vision</h3>
+
+                        <p>
+                            To become a trusted educational
+                            guidance platform that empowers
+                            students to achieve their academic
+                            and career ambitions.
+                        </p>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- Our Values -->
+        <section class="values-section">
+
+            <div class="about-container">
+
+                <span class="about-label">WHY NOVASEAT</span>
+
+                <h2 class="section-title">What Makes Us Different?</h2>
+
+                <div class="values-grid">
+
+                    <div class="value-card">
+                        <i class="fa-solid fa-graduation-cap"></i>
+
+                        <h3>Student Focused</h3>
+
+                        <p>
+                            Helping students find suitable
+                            educational opportunities.
+                        </p>
+                    </div>
+
+                    <div class="value-card">
+                        <i class="fa-solid fa-handshake"></i>
+
+                        <h3>Dedicated Support</h3>
+
+                        <p>
+                            Providing guidance throughout
+                            the admission journey.
+                        </p>
+                    </div>
+
+                    <div class="value-card">
+                        <i class="fa-solid fa-globe"></i>
+
+                        <h3>Global Opportunities</h3>
+
+                        <p>
+                            Exploring educational institutions
+                            and courses worldwide.
+                        </p>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- Contact Us -->
+        <section class="contact-section">
+
+            <span class="about-label">GET IN TOUCH</span>
+
+            <h2 class="section-title">Contact NovaSeat</h2>
+
+            <p>
+                Have questions about admissions or courses?
+                Contact our team.
+            </p>
+
+            <div class="contact-grid">
+
+                <div class="contact-card">
+                    <i class="fa-solid fa-envelope"></i>
+
+                    <h3>Email Address</h3>
+
+                    <a href="mailto:novaseat.edu@gmail.com">
+                        novaseat.edu@gmail.com
+                    </a>
+                </div>
+
+                <div class="contact-card">
+                    <i class="fa-solid fa-phone"></i>
+
+                    <h3>Phone Number</h3>
+
+                    <a href="tel:+918296181678">
+                        +91 8296181678
+                    </a>
+                </div>
+
+                <div class="contact-card">
+                    <i class="fa-brands fa-instagram"></i>
+
+                    <h3>Instagram</h3>
+
+                    <a href="https://www.instagram.com/Future_CareerHub/">
+                        @NovaSeat
+                    </a>
+                </div>
+
+                <div class="contact-card">
+                    <i class="fa-solid fa-location-dot"></i>
+
+                    <h3>Location</h3>
+
+                    <p>Kerala, India</p>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- Apply CTA -->
+        <section class="about-cta">
+
+            <h2>Build Your Future With Us!</h2>
+
+            <p>
+                Take the first step towards your dream education.
+            </p>
+
+            <a href="apply.html">
+                Apply Now <i class="fa-solid fa-arrow-right"></i>
+            </a>
+
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="about-footer">
+
+        <p>
+            © 2027 NovaSeat. All Rights Reserved.
+        </p>
+
+        <p>Dream • Apply • Achieve</p>
+
+    </footer>
+
+</body>
+</html>
