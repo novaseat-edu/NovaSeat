@@ -1,14 +1,9 @@
 
-/* =====================================
-   NOVASEAT
-   MAIN JAVASCRIPT
-===================================== */
+/* MAIN JS*/
 
 document.addEventListener("DOMContentLoaded", function () {
 
-    /* =================================
-       1. SMOOTH SCROLLING
-    ================================= */
+    /* 1. SMOOTH SCROLLING */
 
     document.querySelectorAll('a[href^="#"]').forEach(link => {
 
@@ -34,9 +29,7 @@ document.addEventListener("DOMContentLoaded", function () {
     });
 
 
-    /* =================================
-       2. ACTIVE NAVIGATION
-    ================================= */
+    /* 2. ACTIVE NAVIGATION */
 
     const navLinks = document.querySelectorAll(
         ".nav-menu a, .apply-nav-menu a"
@@ -57,9 +50,7 @@ document.addEventListener("DOMContentLoaded", function () {
     });
 
 
-    /* =================================
-       3. APPLICATION FORM VALIDATION
-    ================================= */
+    /* 3. APPLICATION FORM VALIDATION */
 
     const applicationForm = document.getElementById(
         "applicationForm"
@@ -160,9 +151,7 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
 
-    /* =================================
-       4. PREVENT EMPTY FORM SUBMISSION
-    ================================= */
+    /* 4. PREVENT EMPTY FORM SUBMISSION */
 
     const formInputs = document.querySelectorAll(
         ".student-application-form input, .student-application-form select"
@@ -179,9 +168,7 @@ document.addEventListener("DOMContentLoaded", function () {
     });
 
 
-    /* =================================
-       5. FOOTER YEAR
-    ================================= */
+    /* 5. FOOTER YEAR */
 
     const yearElement = document.getElementById("currentYear");
 
@@ -190,5 +177,69 @@ document.addEventListener("DOMContentLoaded", function () {
         yearElement.textContent = new Date().getFullYear();
 
     }
+
+
+    /* 6. BUG REPORT FORM SUBMISSION */
+
+    const bugReportForm = document.getElementById("bug-report-form");
+
+    if (bugReportForm) {
+
+        bugReportForm.addEventListener("submit", async function (e) {
+
+            e.preventDefault();
+
+            const button = bugReportForm.querySelector(
+                'button[type="submit"]'
+            );
+
+            const originalText = button.innerHTML;
+
+            button.disabled = true;
+            button.innerHTML = "Submitting...";
+
+            try {
+
+                const response = await fetch(
+                    "https://api.web3forms.com/submit",
+                    {
+                        method: "POST",
+                        body: new FormData(bugReportForm),
+                        headers: {
+                            "Accept": "application/json"
+                        }
+                    }
+                );
+
+                const result = await response.json();
+
+                if (response.ok && result.success) {
+
+                    window.location.replace(
+                        "https://novaseat.in/contact.html"
+                    );
+
+                } else {
+
+                    alert(result.message || "Submission failed. Please try again.");
+
+                    button.disabled = false;
+                    button.innerHTML = originalText;
+
+                }
+
+            } catch (error) {
+
+                alert("Something went wrong. Please try again.");
+
+                button.disabled = false;
+                button.innerHTML = originalText;
+
+            }
+
+        });
+
+    }
+
 
 });
