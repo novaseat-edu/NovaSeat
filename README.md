@@ -37,6 +37,4 @@ Google Fonts| Typography
 
 <p align="center">
   **NovaSeat – Your Path to the Right College.**
-</p><p align="center">
-  Developed as a Web Development Project.
 </p>
