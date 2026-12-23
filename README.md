@@ -31,7 +31,7 @@ Google Fonts| Typography
 
 🌐 Live Website
 
-"https://novaseat.in" (https://novaseat.in/)
+"https://novaseat.in"
 
 ---
 
